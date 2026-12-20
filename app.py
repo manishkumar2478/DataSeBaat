@@ -1,11 +1,19 @@
+import os
+
 import psycopg2
 
+password = os.getenv("PGPASSWORD")
+if not password:
+    raise SystemExit(
+        "Missing PGPASSWORD environment variable. Set it before running app.py."
+    )
+
 conn = psycopg2.connect(
-    host="localhost",
-    port=5433,
-    dbname="postgres",
-    user="postgres",
-    password="Admin@123"
+    host=os.getenv("PGHOST", "localhost"),
+    port=int(os.getenv("PGPORT", "5433")),
+    dbname=os.getenv("PGDATABASE", "postgres"),
+    user=os.getenv("PGUSER", "postgres"),
+    password="Admin@123",
 )
 cur = conn.cursor()
 cur.execute("SELECT city, SUM(amount) FROM sales GROUP BY city ORDER BY 2 DESC")
