@@ -26,8 +26,18 @@ The script prints:
 
 ## Database Configuration
 
-Set the database connection through environment variables before running the
-script:
+Create a local `.env` file in the project directory:
+
+```text
+PGHOST=localhost
+PGPORT=5433
+PGDATABASE=postgres
+PGUSER=postgres
+PGPASSWORD=your-password
+```
+
+The `.env` file is ignored by Git. Alternatively, set the variables in
+PowerShell before running:
 
 ```powershell
 $env:PGHOST = "localhost"

@@ -1,6 +1,10 @@
 import os
+from pathlib import Path
 
 import psycopg2
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent / ".env", override=True)
 
 password = os.getenv("PGPASSWORD")
 if not password:
@@ -13,7 +17,7 @@ conn = psycopg2.connect(
     port=int(os.getenv("PGPORT", "5433")),
     dbname=os.getenv("PGDATABASE", "postgres"),
     user=os.getenv("PGUSER", "postgres"),
-    password="Admin@123",
+    password=os.getenv("PGPASSWORD")
 )
 cur = conn.cursor()
 cur.execute("SELECT city, SUM(amount) FROM sales GROUP BY city ORDER BY 2 DESC")
